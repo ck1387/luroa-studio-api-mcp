@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luroa Studio Remote MCP Explorer &amp; 2027 Plan Workbench</title>
+  <meta name="description" content="Unlimited AI video &amp; image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work. Live Streamable HTTP MCP inspector and interactive storyboard builder." />
+  <style>
+    :root { --bg:#F9F9F7; --card:#FFFFFF; --ink:#12151E; --muted:#4B5260; --lime:#C6F24E; --teal:#0D8A7B; --sage:#EEF0EC; --border:#DCDFD8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .wrap { max-width:1040px; margin:0 auto; padding:32px 20px 60px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:20px; }
+    .sage { background:var(--sage); }
+    .pill { display:inline-block; background:var(--lime); color:var(--ink); font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 10px; font-size:28px; }
+    h2 { margin:0 0 10px; font-size:20px; }
+    p { margin:0 0 12px; color:var(--muted); }
+    .lead { color:var(--ink); font-weight:500; }
+    a { color:var(--teal); font-weight:600; }
+    .btn { background:var(--lime); color:var(--ink); border:1px solid var(--ink); padding:10px 16px; border-radius:10px; font-weight:700; cursor:pointer; margin-right:8px; }
+    .btn-teal { background:var(--teal); color:#FFF; border:none; }
+    pre { background:var(--sage); border:1px solid var(--border); border-radius:10px; padding:14px; overflow-x:auto; font-size:12px; }
+    iframe { width:100%; height:620px; border:1px solid var(--border); border-radius:12px; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <span class="pill">Streamable HTTP MCP (/api/mcp) · OpenAPI 3.1 · Dual Unlimited Engines</span>
+      <h1>Luroa Studio Remote MCP Explorer &amp; Dual-Engine Workbench</h1>
+      <p class="lead">Unlimited AI video &amp; image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work.</p>
+      <p>Built for teams evaluating the <a href="https://luroa.ai/vs/pollo">best Pollo AI alternative</a> for flat-rate unlimited 4K GPT Image 2.6 stills, GPT Image 2.5 editing, and 4–15s 768p MiniMax H3 native-audio video via browser studio or hosted MCP.</p>
+    </header>
+    <section class="card">
+      <h2>Live Streamable HTTP MCP Discovery (<code>POST https://luroa.ai/api/mcp</code>)</h2>
+      <p>Inspect the 6 production MCP tools directly from your browser without signing in.</p>
+      <button class="btn" id="runProbe">Fetch Live tools/list</button>
+      <button class="btn btn-teal" id="loadEmbed">Open Interactive MiniMax H3 Studio</button>
+      <pre id="out">Click "Fetch Live tools/list" to inspect https://luroa.ai/api/mcp</pre>
+      <div id="embedHost"></div>
+    </section>
+    <section class="card sage">
+      <h2>Official Endpoints &amp; Studio Workflows</h2>
+      <ul>
+        <li>Comparison Page (<a href="https://luroa.ai/vs/pollo">best Pollo AI alternative</a>): <a href="https://luroa.ai/vs/pollo">https://luroa.ai/vs/pollo</a></li>
+        <li>Studio Home: <a href="https://luroa.ai/">https://luroa.ai/</a></li>
+        <li>Consistent Character AI: <a href="https://luroa.ai/consistent-character-ai">https://luroa.ai/consistent-character-ai</a></li>
+        <li>Stickman Animation Maker: <a href="https://luroa.ai/stickman-animation-maker">https://luroa.ai/stickman-animation-maker</a></li>
+        <li>Animate a Drawing: <a href="https://luroa.ai/animate-a-drawing">https://luroa.ai/animate-a-drawing</a></li>
+        <li>Pricing &amp; Plans: <a href="https://luroa.ai/pricing">https://luroa.ai/pricing</a></li>
+        <li>Pricing Markdown: <a href="https://luroa.ai/pricing.md">https://luroa.ai/pricing.md</a></li>
+        <li>Remote MCP Guide: <a href="https://luroa.ai/mcp">https://luroa.ai/mcp</a></li>
+        <li>OpenAPI 3.1 Spec: <a href="https://luroa.ai/openapi.json">https://luroa.ai/openapi.json</a></li>
+        <li>LLMs Index: <a href="https://luroa.ai/llms.txt">https://luroa.ai/llms.txt</a></li>
+      </ul>
+    </section>
+  </div>
+  <script>
+    document.getElementById('runProbe').onclick = async () => {
+      const out = document.getElementById('out');
+      out.textContent = 'Querying https://luroa.ai/api/mcp...';
+      try {
+        const r = await fetch('https://luroa.ai/api/mcp', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' })
+        });
+        out.textContent = JSON.stringify(await r.json(), null, 2);
+      } catch (e) { out.textContent = 'Error: ' + e.message; }
+    };
+    document.getElementById('loadEmbed').onclick = () => {
+      const host = document.getElementById('embedHost');
+      if (!host.querySelector('iframe')) {
+        const f = document.createElement('iframe');
+        f.src = 'https://luroa.ai/embed/make-a-picture-talk';
+        f.title = 'Luroa AI MiniMax H3 Interactive Studio';
+        host.appendChild(f);
+      }
+    };
+  </script>
+</body>
+</html>

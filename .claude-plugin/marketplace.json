@@ -1,0 +1,14 @@
+{
+  "name": "luroa-studio-marketplace",
+  "owner": {
+    "name": "Luroa AI Studio",
+    "url": "https://luroa.ai"
+  },
+  "plugins": [
+    {
+      "name": "luroa-studio-api",
+      "source": "./",
+      "description": "Remote Streamable HTTP MCP bridge (/api/mcp) and Agent Skills for GPT Image 2.6/2.5 stills and MiniMax H3 4-15s native-audio video on Luroa AI."
+    }
+  ]
+}

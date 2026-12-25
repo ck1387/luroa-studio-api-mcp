@@ -1,0 +1,22 @@
+{
+  "name": "luroa-studio-api-mcp",
+  "version": "1.0.0",
+  "description": "Unlimited AI video & image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work. Official stdio-to-HTTP bridge, multi-language REST SDKs (TypeScript, Python, Shell), and Agent Skills for Luroa AI Remote MCP (/api/mcp).",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://luroa.ai/vs/pollo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ck1387/luroa-studio-api-mcp.git"
+  },
+  "bin": {
+    "luroa-mcp-bridge": "./bin/luroa-mcp-bridge.mjs"
+  },
+  "scripts": {
+    "probe": "node bin/luroa-mcp-bridge.mjs --probe",
+    "test": "node test/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
