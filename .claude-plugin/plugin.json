@@ -1,0 +1,13 @@
+{
+  "name": "luroa-studio-api",
+  "version": "1.0.0",
+  "description": "Remote Streamable HTTP MCP bridge and Agent Skills (Consistent Character AI, Stickman Animation Maker, Animate a Drawing) for Luroa AI Studio.",
+  "author": {
+    "name": "Luroa AI Studio",
+    "url": "https://luroa.ai"
+  },
+  "homepage": "https://luroa.ai/mcp",
+  "repository": "https://github.com/ck1387/luroa-studio-api-mcp",
+  "license": "MIT",
+  "skills": "./skills"
+}
