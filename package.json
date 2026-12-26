@@ -1,7 +1,7 @@
 {
   "name": "luroa-studio-api-mcp",
-  "version": "1.0.0",
-  "description": "Unlimited AI video & image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work. Official stdio-to-HTTP bridge, multi-language REST SDKs (TypeScript, Python, Shell), and Agent Skills for Luroa AI Remote MCP (/api/mcp).",
+  "version": "1.1.0",
+  "description": "Unlimited AI video & image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work. Official stdio-to-HTTP bridge, multi-language REST API v1 SDKs (/api/v1/* — TypeScript, Python, Shell), and Agent Skills for Luroa AI Remote MCP (/api/mcp).",
   "type": "module",
   "license": "MIT",
   "homepage": "https://luroa.ai/vs/pollo",

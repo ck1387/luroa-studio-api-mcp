@@ -19,7 +19,7 @@ async function forwardJsonRpc(payload) {
   const headers = {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
-    'User-Agent': 'luroa-studio-api-mcp/1.0.0',
+    'User-Agent': 'luroa-studio-api-mcp/1.1.0',
   };
   if (API_KEY) headers['Authorization'] = `Bearer ${API_KEY}`;
 

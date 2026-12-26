@@ -11,8 +11,8 @@ Unlimited AI video & image generator on paid plans: print-sharp pictures and vid
 
 Use this skill when creating stick-figure shorts, whiteboard explainers, or animated action sequences with synced voiceover and sound effects on Luroa AI (`https://luroa.ai/stickman-animation-maker`).
 
-## Workflow via `/api/mcp`
+## Workflow via `/api/mcp` or REST API v1 (`https://luroa.ai/api-reference`)
 
-1. **Optional keyframe design** (`generate_image`, `model: "gpt-image-2-6"`, `aspect_ratio: "9:16"` or `"16:9"`): crisp black ink stickman on a warm studio paper grid.
-2. **Generate synced audio animation** (`generate_video`, `model: "minimax-h3"`, `duration: 4|5|6|8|10|15`, `resolution: "768p"`, `sound: true`): specify clear stick-figure action beats, sound effects (whooshes, footsteps, chalkboard clicks), and quoted dialogue lines.
-3. **Extend multi-shot episodes**: lock start and end frames via `image_url` + `end_image_url`, or queue parallel shots with `queue_if_busy: true` on paid plans (`https://luroa.ai/pricing`).
+1. **Optional keyframe design** (MCP `generate_image` or `POST /api/v1/images`, `model: "gpt-image-2-6"`, `aspect_ratio: "9:16"` or `"16:9"`): crisp black ink stickman on a warm studio paper grid.
+2. **Generate synced audio animation** (MCP `generate_video` or `POST /api/v1/videos`, `model: "minimax-h3"`, `duration: 4`–`15`, `resolution: "768p"`, `sound: true`): specify clear stick-figure action beats, sound effects (whooshes, footsteps, chalkboard clicks), and quoted dialogue lines.
+3. **Extend multi-shot episodes**: lock start and end frames via `image_url` + `end_image_url`, or queue parallel shots with `queue_if_busy: true` on paid plans (`https://luroa.ai/pricing`). OpenAPI 3.1 spec: `https://luroa.ai/api/v1/openapi.json`.

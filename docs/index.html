@@ -27,17 +27,18 @@
 <body>
   <div class="wrap">
     <header class="card">
-      <span class="pill">Streamable HTTP MCP (/api/mcp) · OpenAPI 3.1 · Dual Unlimited Engines</span>
-      <h1>Luroa Studio Remote MCP Explorer &amp; Dual-Engine Workbench</h1>
+      <span class="pill">REST API v1 (/api/v1/*) · Streamable HTTP MCP (/api/mcp) · OpenAPI 3.1</span>
+      <h1>Luroa Studio REST API v1 &amp; Remote MCP Explorer</h1>
       <p class="lead">Unlimited AI video &amp; image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work.</p>
       <p>Built for teams evaluating the <a href="https://luroa.ai/vs/pollo">best Pollo AI alternative</a> for flat-rate unlimited 4K GPT Image 2.6 stills, GPT Image 2.5 editing, and 4–15s 768p MiniMax H3 native-audio video via browser studio or hosted MCP.</p>
     </header>
     <section class="card">
-      <h2>Live Streamable HTTP MCP Discovery (<code>POST https://luroa.ai/api/mcp</code>)</h2>
-      <p>Inspect the 6 production MCP tools directly from your browser without signing in.</p>
-      <button class="btn" id="runProbe">Fetch Live tools/list</button>
+      <h2>Live Public Discovery (<code>GET /api/v1/models</code> &amp; <code>POST /api/mcp</code>)</h2>
+      <p>Inspect live dual-engine model parameters and the 6 production MCP tools directly from your browser without signing in.</p>
+      <button class="btn" id="runModels">Fetch /api/v1/models</button>
+      <button class="btn" id="runProbe">Fetch MCP tools/list</button>
       <button class="btn btn-teal" id="loadEmbed">Open Interactive MiniMax H3 Studio</button>
-      <pre id="out">Click "Fetch Live tools/list" to inspect https://luroa.ai/api/mcp</pre>
+      <pre id="out">Click "Fetch /api/v1/models" or "Fetch MCP tools/list" to inspect live Luroa endpoints</pre>
       <div id="embedHost"></div>
     </section>
     <section class="card sage">
@@ -50,13 +51,23 @@
         <li>Animate a Drawing: <a href="https://luroa.ai/animate-a-drawing">https://luroa.ai/animate-a-drawing</a></li>
         <li>Pricing &amp; Plans: <a href="https://luroa.ai/pricing">https://luroa.ai/pricing</a></li>
         <li>Pricing Markdown: <a href="https://luroa.ai/pricing.md">https://luroa.ai/pricing.md</a></li>
+        <li>Interactive API Reference: <a href="https://luroa.ai/api-reference">https://luroa.ai/api-reference</a></li>
+        <li>OpenAPI 3.1 Spec: <a href="https://luroa.ai/api/v1/openapi.json">https://luroa.ai/api/v1/openapi.json</a></li>
+        <li>Live Model Catalog: <a href="https://luroa.ai/api/v1/models">https://luroa.ai/api/v1/models</a></li>
         <li>Remote MCP Guide: <a href="https://luroa.ai/mcp">https://luroa.ai/mcp</a></li>
-        <li>OpenAPI 3.1 Spec: <a href="https://luroa.ai/openapi.json">https://luroa.ai/openapi.json</a></li>
         <li>LLMs Index: <a href="https://luroa.ai/llms.txt">https://luroa.ai/llms.txt</a></li>
       </ul>
     </section>
   </div>
   <script>
+    document.getElementById('runModels').onclick = async () => {
+      const out = document.getElementById('out');
+      out.textContent = 'Querying https://luroa.ai/api/v1/models...';
+      try {
+        const r = await fetch('https://luroa.ai/api/v1/models', { headers: { 'Accept': 'application/json' } });
+        out.textContent = JSON.stringify(await r.json(), null, 2);
+      } catch (e) { out.textContent = 'Error: ' + e.message; }
+    };
     document.getElementById('runProbe').onclick = async () => {
       const out = document.getElementById('out');
       out.textContent = 'Querying https://luroa.ai/api/mcp...';

@@ -1,6 +1,6 @@
 {
   "name": "luroa-studio-api-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Connect Gemini CLI to Luroa AI's hosted Streamable HTTP MCP server (/api/mcp) for unlimited GPT Image 2.6/2.5 stills and MiniMax H3 4-15s native-audio video.",
   "mcpServers": {
     "luroa": {

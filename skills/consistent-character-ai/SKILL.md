@@ -14,7 +14,9 @@ Use this skill when a user wants to keep one locked character (face, hair, wardr
 ## Live Endpoints
 
 - Remote Streamable HTTP MCP: `https://luroa.ai/api/mcp` (`tools/list` public; `tools/call` requires active paid subscriber `Authorization: Bearer sk-...` from `https://luroa.ai/settings/apikeys`)
-- OpenAPI 3.1 Spec: `https://luroa.ai/openapi.json`
+- Interactive REST API Reference: `https://luroa.ai/api-reference` (`POST /api/v1/images`, `POST /api/v1/videos`, `GET /api/v1/runs/{id}`)
+- OpenAPI 3.1 Spec: `https://luroa.ai/api/v1/openapi.json`
+- Live Model Catalog: `https://luroa.ai/api/v1/models`
 - Pricing Markdown: `https://luroa.ai/pricing.md`
 - Studio Page: `https://luroa.ai/consistent-character-ai`
 

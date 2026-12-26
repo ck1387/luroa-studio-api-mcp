@@ -2,7 +2,7 @@
 
 Unlimited AI video & image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work.
 
-`luroa-studio-api-mcp` connects Claude Desktop, Claude Code, Cursor, Codex, Windsurf, Gemini CLI, and custom automation scripts to Luroa AI's production **Streamable HTTP MCP server** (`https://luroa.ai/api/mcp`) and **OpenAPI 3.1 REST API** (`https://luroa.ai/openapi.json`) across **GPT Image 2.6** (1K/2K/4K), **GPT Image 2.5** (1–4 photo editing), and **MiniMax H3** (480p/768p, 4–15s native synchronized sound across 8 aspect ratios).
+`luroa-studio-api-mcp` connects Claude Desktop, Claude Code, Cursor, Codex, Windsurf, Gemini CLI, and custom automation scripts to Luroa AI's production **Streamable HTTP MCP server** (`https://luroa.ai/api/mcp`) and **OpenAPI 3.1 REST API v1** (`https://luroa.ai/api/v1/*`, interactive docs at `https://luroa.ai/api-reference`, OpenAPI spec at `https://luroa.ai/api/v1/openapi.json`) across **GPT Image 2.6** (1K/2K/4K), **GPT Image 2.5** (1–4 photo editing), and **MiniMax H3** (480p/768p, 4–15s native synchronized sound across 8 aspect ratios).
 
 ## Why Creators Switch as the Best Pollo AI Alternative
 
@@ -52,11 +52,21 @@ Exposed tools:
 - `get_upload_url` — Request a presigned R2 PUT URL for local JPG/PNG/WebP images (up to 10 MB)
 - `account_status` — Inspect active plan tier, concurrency slots, and full-speed meter
 
-## 2. Zero-Dependency REST API SDKs
+## 2. Zero-Dependency REST API v1 SDKs (`/api/v1/*`)
 
 - **TypeScript / Node 18+**: `sdks/typescript/luroa.ts`
 - **Python 3.9+ (stdlib only)**: `sdks/python/luroa.py`
 - **Bash / curl CLI**: `sdks/shell/luroa.sh`
+
+All three clients target Luroa's canonical REST API v1 (interactive Scalar reference at https://luroa.ai/api-reference):
+
+- `GET /api/v1/models` — public dual-engine catalog & parameter limits (no key required)
+- `GET /api/v1/account` — subscription tier, concurrency slots, batch cap, and full-speed meter
+- `POST /api/v1/images` — GPT Image 2.6 (1K/2K/4K) and GPT Image 2.5 (1–4 reference edits)
+- `POST /api/v1/videos` — MiniMax H3 (480p/768p, 4–15s, native sound, first+last frame lock, 1–9 references, `queue_if_busy`)
+- `GET /api/v1/runs`, `GET /api/v1/runs/{id}`, `DELETE /api/v1/runs/{id}` — list, poll, or hide runs
+- `GET /api/v1/batch`, `DELETE /api/v1/batch/{id}` — inspect or cancel queued video runs
+- `POST /api/v1/uploads/presign`, `POST /api/v1/uploads/inline` — upload local reference photos to Luroa CDN
 
 Run the live discovery + auth-guard smoke test:
 
@@ -79,9 +89,11 @@ Install as a Gemini CLI extension (`gemini-extension.json`) or Claude Code plugi
 - Studio Homepage: https://luroa.ai/
 - Pricing & Plans: https://luroa.ai/pricing
 - Machine-Readable Pricing Markdown: https://luroa.ai/pricing.md
+- Interactive REST API Reference (Scalar): https://luroa.ai/api-reference
+- OpenAPI 3.1 Specification: https://luroa.ai/api/v1/openapi.json
+- Live Model Catalog Endpoint: https://luroa.ai/api/v1/models
 - Remote MCP & API Guide: https://luroa.ai/mcp
 - Hosted Streamable HTTP MCP Endpoint: https://luroa.ai/api/mcp
-- OpenAPI 3.1 Specification: https://luroa.ai/openapi.json
 - Agent Skills Discovery Manifest: https://luroa.ai/.well-known/agent-skills/index.json
 - MCP Server Card: https://luroa.ai/.well-known/mcp-server-card.json
 - LLMs Index: https://luroa.ai/llms.txt
