@@ -1,0 +1,34 @@
+{
+  "title": "Rainy Neon Noodle Alley — 3-Shot Native-Audio Short",
+  "aspect_ratio": "9:16",
+  "resolution": "768p",
+  "character_anchor": {
+    "model": "gpt-image-2-6",
+    "resolution": "2K",
+    "aspect_ratio": "9:16",
+    "prompt": "Cinematic 35mm still of a weary courier in a weathered olive raincoat standing under warm lantern light outside a tiny ramen stall in a rainy Tokyo alley at midnight, realistic water droplets, film grain, consistent face and coat details"
+  },
+  "shots": [
+    {
+      "id": "shot-01",
+      "duration": 5,
+      "audio_mode": "ambient",
+      "use_character_anchor": true,
+      "prompt": "Slow handheld push-in as rain streaks past glowing paper lanterns, steam drifting from the ramen counter while the courier shakes rain off their olive hood; soft night rainfall and distant train hum."
+    },
+    {
+      "id": "shot-02",
+      "duration": 6,
+      "audio_mode": "sound",
+      "use_character_anchor": true,
+      "prompt": "Medium close-up across the wooden counter; the chef slides a steaming ceramic bowl forward and says warmly, 'Made it before last call.' Clink of porcelain, sizzling broth, gentle rain outside."
+    },
+    {
+      "id": "shot-03",
+      "duration": 5,
+      "audio_mode": "ambient",
+      "use_character_anchor": true,
+      "prompt": "Low-angle tracking pull-back as the courier lifts chopsticks into the warm steam while neon reflections shimmer on wet asphalt; cozy wooden stall ambience and soft rainfall."
+    }
+  ]
+}

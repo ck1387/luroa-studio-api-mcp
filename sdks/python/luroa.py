@@ -36,7 +36,7 @@ class LuroaClient:
 
         headers = {
             "Accept": "application/json",
-            "User-Agent": "luroa-python-sdk/1.1",
+            "User-Agent": "luroa-python-sdk/1.2",
         }
         data: Optional[bytes] = None
         if payload is not None:
@@ -115,10 +115,13 @@ class LuroaClient:
         duration: int = 5,
         resolution: str = "768p",
         aspect_ratio: str = "16:9",
+        audio_mode: Optional[str] = None,
         sound: bool = True,
         image_url: Optional[str] = None,
         end_image_url: Optional[str] = None,
         reference_image_urls: Optional[List[str]] = None,
+        first_frame_lock: Optional[bool] = None,
+        prompt_optimization: Optional[str] = None,
         negative_prompt: Optional[str] = None,
         queue_if_busy: bool = False,
         batch: Optional[bool] = None,
@@ -133,12 +136,18 @@ class LuroaClient:
             "sound": sound,
             "queue_if_busy": bool(queue_if_busy or batch),
         }
+        if audio_mode is not None:
+            body["audio_mode"] = audio_mode
         if image_url is not None:
             body["image_url"] = image_url
         if end_image_url is not None:
             body["end_image_url"] = end_image_url
         if reference_image_urls:
             body["reference_image_urls"] = reference_image_urls
+        if first_frame_lock is not None:
+            body["first_frame_lock"] = first_frame_lock
+        if prompt_optimization is not None:
+            body["prompt_optimization"] = prompt_optimization
         if negative_prompt is not None:
             body["negative_prompt"] = negative_prompt
         return self._request("POST", "/api/v1/videos", body)

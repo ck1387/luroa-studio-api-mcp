@@ -61,10 +61,13 @@ export interface CreateVideoParams {
   duration?: number;
   resolution?: '480p' | '768p';
   aspect_ratio?: '16:9' | '9:16' | '1:1' | '4:3' | '3:4' | '3:2' | '2:3' | '21:9';
+  audio_mode?: 'sound' | 'ambient' | 'silent';
   sound?: boolean;
   image_url?: string;
   end_image_url?: string;
   reference_image_urls?: string[];
+  first_frame_lock?: boolean;
+  prompt_optimization?: 'enhance' | 'raw';
   negative_prompt?: string;
   queue_if_busy?: boolean;
   /** @deprecated Use queue_if_busy instead. */
@@ -177,7 +180,7 @@ export class LuroaClient {
   ): Promise<T> {
     const headers: Record<string, string> = {
       Accept: 'application/json',
-      'User-Agent': 'luroa-ts-sdk/1.1',
+      'User-Agent': 'luroa-ts-sdk/1.2',
     };
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     if (auth && this.apiKey) headers.Authorization = `Bearer ${this.apiKey}`;
@@ -243,9 +246,12 @@ export class LuroaClient {
       sound: params.sound ?? true,
       queue_if_busy: Boolean(params.queue_if_busy ?? params.batch),
     };
+    if (params.audio_mode !== undefined) body.audio_mode = params.audio_mode;
     if (params.image_url !== undefined) body.image_url = params.image_url;
     if (params.end_image_url !== undefined) body.end_image_url = params.end_image_url;
     if (params.reference_image_urls?.length) body.reference_image_urls = params.reference_image_urls;
+    if (params.first_frame_lock !== undefined) body.first_frame_lock = params.first_frame_lock;
+    if (params.prompt_optimization !== undefined) body.prompt_optimization = params.prompt_optimization;
     if (params.negative_prompt !== undefined) body.negative_prompt = params.negative_prompt;
     return this.request<CreateRunResponse>('POST', '/api/v1/videos', body);
   }

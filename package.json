@@ -1,19 +1,34 @@
 {
   "name": "luroa-studio-api-mcp",
-  "version": "1.1.0",
-  "description": "Unlimited AI video & image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work. Official stdio-to-HTTP bridge, multi-language REST API v1 SDKs (/api/v1/* — TypeScript, Python, Shell), and Agent Skills for Luroa AI Remote MCP (/api/mcp).",
+  "version": "1.2.0",
+  "description": "Unlimited AI video & image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work. Official 9-tool stdio-to-HTTP bridge, Claude Code & Codex automated video pipeline templates, multi-language REST API v1 SDKs (/api/v1/*), and Agent Skills for Luroa AI Remote MCP (/api/mcp).",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://luroa.ai/vs/pollo",
+  "homepage": "https://luroa.ai/mcp",
   "repository": {
     "type": "git",
     "url": "https://github.com/ck1387/luroa-studio-api-mcp.git"
   },
   "bin": {
-    "luroa-mcp-bridge": "./bin/luroa-mcp-bridge.mjs"
+    "luroa-mcp-bridge": "./bin/luroa-mcp-bridge.mjs",
+    "luroa-pipeline": "./templates/automated-video-pipeline/pipeline.mjs"
   },
+  "files": [
+    "bin",
+    "sdks",
+    "skills",
+    "templates",
+    ".claude-plugin",
+    ".mcp.json",
+    "CLAUDE.md",
+    "AGENTS.md",
+    "gemini-extension.json",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "probe": "node bin/luroa-mcp-bridge.mjs --probe",
+    "pipeline:dry": "node templates/automated-video-pipeline/pipeline.mjs --storyboard templates/automated-video-pipeline/storyboard.example.json --dry-run",
     "test": "node test/smoke.mjs"
   },
   "engines": {

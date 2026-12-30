@@ -7,8 +7,9 @@
  * https://luroa.ai/api/mcp using your personal Bearer sk-... API key.
  *
  * Discovery (initialize, ping, tools/list) works without a key.
- * Generation tools (generate_image, generate_video, check_status, list_runs,
- * get_upload_url, account_status) require LUROA_API_KEY=sk-... (active paid plan).
+ * All 9 production tools (generate_image, generate_video, check_status,
+ * list_runs, delete_run, get_batch, cancel_batch_run, get_upload_url,
+ * account_status) require LUROA_API_KEY=sk-... (active paid plan).
  */
 import readline from 'node:readline';
 
@@ -19,7 +20,7 @@ async function forwardJsonRpc(payload) {
   const headers = {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
-    'User-Agent': 'luroa-studio-api-mcp/1.1.0',
+    'User-Agent': 'luroa-studio-api-mcp/1.2.0',
   };
   if (API_KEY) headers['Authorization'] = `Bearer ${API_KEY}`;
 

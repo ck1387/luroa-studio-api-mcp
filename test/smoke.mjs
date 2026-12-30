@@ -8,7 +8,8 @@ import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
 
-const BASE = (process.env.LUROA_BASE_URL || 'https://luroa.ai').replace(/\/$/, '');
+const rawBase = process.env.LUROA_BASE_URL || 'https://luroa.ai';
+const BASE = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
 const MCP_ENDPOINT = `${BASE}/api/mcp`;
 
 // 1. Static guard: ensure no legacy BFF paths remain in sdks/
@@ -68,7 +69,17 @@ const res = await fetch(MCP_ENDPOINT, {
 assert.equal(res.status, 200, `Expected 200 from /api/mcp tools/list, got ${res.status}`);
 const body = await res.json();
 const names = (body?.result?.tools || []).map((t) => t.name);
-for (const reqTool of ['generate_image', 'generate_video', 'check_status', 'list_runs', 'get_upload_url', 'account_status']) {
+for (const reqTool of [
+  'generate_image',
+  'generate_video',
+  'check_status',
+  'list_runs',
+  'delete_run',
+  'get_batch',
+  'cancel_batch_run',
+  'get_upload_url',
+  'account_status',
+]) {
   assert.ok(names.includes(reqTool), `Missing expected MCP tool: ${reqTool}`);
 }
 const authRes = await fetch(MCP_ENDPOINT, {
@@ -85,11 +96,16 @@ const authRes = await fetch(MCP_ENDPOINT, {
   }),
 });
 const authText = await authRes.text();
+const authLower = authText.toLowerCase();
 assert.ok(
-  authRes.status === 401 || /invalid|unauthorized|api key|plan_required/i.test(authText),
+  authRes.status === 401
+    || authLower.includes('invalid')
+    || authLower.includes('unauthorized')
+    || authLower.includes('api key')
+    || authLower.includes('plan_required'),
   `Expected auth refusal for invalid key on /api/mcp, got HTTP ${authRes.status}: ${authText.slice(0, 200)}`,
 );
-console.log(`PASS [4/7]: Live /api/mcp tools/list (${names.length} tools) and auth guard verified`);
+console.log(`PASS [4/8]: Live /api/mcp tools/list (${names.length} tools) and auth guard verified`);
 
 // 5. Local mock server verifying every SDK method hits canonical /api/v1/* routes
 const recorded = [];
@@ -122,7 +138,7 @@ print(json.dumps({"models": [x["id"] for x in m["models"]], "tools": len(t["resu
   );
   const pyLiveData = JSON.parse(pyLiveOut.trim());
   assert.equal(pyLiveData.models.length, 3);
-  assert.equal(pyLiveData.tools, 6);
+  assert.equal(pyLiveData.tools, 9);
 
   await execFileAsync(
     'python3',
@@ -171,7 +187,7 @@ c.inline_upload("data:image/png;base64,AAAAAAAAAAAAAAAA")`,
   const tsModels = await liveTs.listModels();
   assert.equal(tsModels.models.length, 3);
   const tsTools = await liveTs.listMcpTools();
-  assert.equal(tsTools.result.tools.length, 6);
+  assert.equal(tsTools.result.tools.length, 9);
 
   const mockTs = new LuroaClient('sk-test', mockBase);
   await mockTs.getAccount();
@@ -219,7 +235,7 @@ c.inline_upload("data:image/png;base64,AAAAAAAAAAAAAAAA")`,
     encoding: 'utf8',
   });
   const shTools = JSON.parse(shToolsRaw);
-  assert.equal(shTools.result.tools.length, 6);
+  assert.equal(shTools.result.tools.length, 9);
 
   recorded.length = 0;
   const shEnv = { ...process.env, LUROA_BASE_URL: mockBase, LUROA_API_KEY: 'sk-test' };
@@ -240,7 +256,19 @@ c.inline_upload("data:image/png;base64,AAAAAAAAAAAAAAAA")`,
     'GET /api/v1/batch',
     'POST /api/v1/uploads/presign',
   ]);
-  console.log('PASS [7/7]: Shell CLI syntax + live models/tools + all 7 /api/v1/* calls verified');
+  console.log('PASS [7/8]: Shell CLI syntax + live models/tools + all 7 /api/v1/* calls verified');
+
+  // 8. Claude Code / Codex automated video pipeline template dry-run verification
+  const { stdout: pipeOut } = await execFileAsync(
+    'node',
+    ['templates/automated-video-pipeline/pipeline.mjs', '--storyboard', 'templates/automated-video-pipeline/storyboard.example.json', '--dry-run'],
+    { encoding: 'utf8' },
+  );
+  const pipePlan = JSON.parse(pipeOut);
+  assert.equal(pipePlan.mode, 'dry-run');
+  assert.equal(pipePlan.shots.length, 3);
+  assert.equal(pipePlan.endpoint, 'https://luroa.ai/api/mcp');
+  console.log('PASS [8/8]: Claude Code & Codex automated video pipeline template dry-run verified');
 } finally {
   server.close();
 }

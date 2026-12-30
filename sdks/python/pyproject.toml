@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "luroa-mcp"
+version = "1.2.0"
+description = "Unlimited AI video & image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work. Zero-dependency Python SDK for Luroa AI REST API v1 and Streamable HTTP MCP (/api/mcp)."
+readme = "../../README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Luroa Studio", email = "support@luroa.ai" }]
+keywords = ["luroa", "mcp", "ai-video", "ai-image", "minimax-h3", "claude-code", "codex"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://luroa.ai/mcp"
+Documentation = "https://luroa.ai/api-reference"
+Repository = "https://github.com/ck1387/luroa-studio-api-mcp"
+"OpenAPI Spec" = "https://luroa.ai/api/v1/openapi.json"
+
+[tool.setuptools]
+py-modules = ["luroa"]

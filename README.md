@@ -17,14 +17,15 @@ Teams moving away from credit-metered monthly pools that expire unused choose Lu
 
 Read the side-by-side breakdown on the [best Pollo AI alternative](https://luroa.ai/vs/pollo) comparison page, or fetch live machine-readable plan specs at https://luroa.ai/pricing.md.
 
-## 1. Hosted Streamable HTTP MCP (6 Production Tools)
+## 1. Hosted Streamable HTTP MCP (9 Production Tools)
 
-Connect directly to `https://luroa.ai/api/mcp` with your personal `Authorization: Bearer sk-...` API key from https://luroa.ai/settings/apikeys (active paid subscription required for generation; `initialize`, `ping`, and `tools/list` are publicly inspectable):
+Connect directly to `https://luroa.ai/api/mcp` with your personal `Authorization: Bearer sk-...` API key from https://luroa.ai/settings/apikeys (active paid subscription required for generation; `initialize`, `ping`, and `tools/list` are publicly inspectable). Full setup guide: https://luroa.ai/mcp
 
 ```json
 {
   "mcpServers": {
     "luroa": {
+      "type": "http",
       "url": "https://luroa.ai/api/mcp",
       "headers": {
         "Authorization": "Bearer sk-YOUR_LUROA_API_KEY"
@@ -44,13 +45,34 @@ node bin/luroa-mcp-bridge.mjs --probe
 LUROA_API_KEY=sk-YOUR_KEY node bin/luroa-mcp-bridge.mjs
 ```
 
-Exposed tools:
+Exposed tools (v1.2.0):
 - `generate_image` — GPT Image 2.6 (1K/2K/4K) or GPT Image 2.5 (1–4 reference photo edit/merge)
-- `generate_video` — MiniMax H3 (480p/768p, 4–15s, native synchronized sound, 8 aspect ratios, 1–9 references or locked start+end frames, optional batch queue)
-- `check_status` — Poll a run ID for unwatermarked CDN output URLs
-- `list_runs` — Inspect recent library image and video runs
+- `generate_video` — MiniMax H3 (480p/768p, 4–15s, `audio_mode: sound | ambient | silent`, 8 aspect ratios, 1–9 references, `first_frame_lock`, `prompt_optimization`, locked start+end frames, `queue_if_busy`)
+- `check_status` — Poll a run ID for clean unwatermarked CDN output URLs (expire after 14 days)
+- `list_runs` — Inspect paginated library image and video runs
+- `delete_run` — Hide finished or failed runs from your account library listing
+- `get_batch` — Inspect active MiniMax H3 parallel slots and queued video runs
+- `cancel_batch_run` — Cancel a queued video clip before rendering starts
 - `get_upload_url` — Request a presigned R2 PUT URL for local JPG/PNG/WebP images (up to 10 MB)
-- `account_status` — Inspect active plan tier, concurrency slots, and full-speed meter
+- `account_status` — Inspect active plan tier, concurrency slots, batch cap, and full-speed meter
+
+## 1.5 Turnkey Claude Code, Cowork & Codex Automated Video Pipeline
+
+This repository ships ready-to-clone agent instructions and a zero-dependency multi-shot video pipeline runner:
+
+- **`CLAUDE.md`** — Drop-in playbook for Claude Code & Cowork (paired with root **`.mcp.json`**).
+- **`AGENTS.md`** — Drop-in playbook & `~/.codex/config.toml` setup for OpenAI Codex CLI / Cloud.
+- **`templates/automated-video-pipeline/`** — End-to-end storyboard runner (`pipeline.mjs` + `storyboard.example.json`): renders a consistent character anchor still via `generate_image`, queues all 4–15s native-audio shots via `generate_video` (`queue_if_busy: true`), downloads unwatermarked MP4 clips, and generates the exact FFmpeg concat command:
+
+```bash
+# Validate storyboard plan offline (no API key required)
+npm run pipeline:dry
+
+# Run live multi-shot pipeline with your paid Luroa API key
+LUROA_API_KEY=sk-YOUR_KEY node templates/automated-video-pipeline/pipeline.mjs \
+  --storyboard templates/automated-video-pipeline/storyboard.example.json \
+  --out ./out/episode-01
+```
 
 ## 2. Zero-Dependency REST API v1 SDKs (`/api/v1/*`)
 

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "luroa": {
+      "type": "http",
+      "url": "https://luroa.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${LUROA_API_KEY}"
+      }
+    }
+  }
+}
